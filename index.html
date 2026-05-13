@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renova Autopartes | Repuestos Recuperados Originales</title>
+  <meta name="description" content="Catálogo premium de autopartes recuperadas, motores, cajas, ópticas, carrocería y repuestos originales con garantía." />
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --red:#d40000;
+      --red2:#9d0000;
+      --gold:#d7b65b;
+      --gold2:#f3d27a;
+      --dark:#060606;
+      --dark2:#0d0d0f;
+      --dark3:#151518;
+      --card:#101013;
+      --card2:#17171b;
+      --border:rgba(255,255,255,.09);
+      --muted:#9b9b9b;
+      --soft:#d8d8d8;
+      --green:#26d66f;
+      --shadow:0 24px 70px rgba(0,0,0,.42);
+      --radius:18px;
+    }
+
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% -10%, rgba(212,0,0,.18), transparent 34%),
+        radial-gradient(circle at 85% 5%, rgba(215,182,91,.12), transparent 28%),
+        linear-gradient(180deg,#050505 0%,#0a0a0b 45%,#060606 100%);
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    button,input{font-family:inherit}
+    .page{min-height:100vh}
+    .container{width:min(1240px,calc(100% - 36px));margin:0 auto}
+
+    /* TOPBAR */
+    .topbar{
+      background:rgba(5,5,5,.86);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      font-size:12px;color:#a7a7a7;
+    }
+    .topbar-inner{
+      min-height:36px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+    }
+    .topbar-left,.topbar-right{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .topbar strong{color:var(--gold2);font-weight:700}
+    .topbar a{color:var(--gold2)}
+
+    /* HEADER */
+    .header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(10,10,12,.84);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      box-shadow:0 10px 40px rgba(0,0,0,.32);
+    }
+    .header-inner{
+      min-height:78px;
+      display:grid;
+      grid-template-columns:230px 1fr auto;
+      gap:18px;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .logo-mark{
+      width:48px;height:48px;border-radius:15px;
+      background:
+        linear-gradient(135deg,rgba(255,255,255,.18),transparent 35%),
+        linear-gradient(135deg,var(--red),#570000);
+      display:grid;place-items:center;
+      box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 38px rgba(212,0,0,.28);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo-mark:before{
+      content:"";position:absolute;inset:-40%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+      transform:rotate(30deg) translateX(-45%);
+    }
+    .logo-mark span{font-size:19px;font-weight:950;letter-spacing:-1px;z-index:1}
+    .logo-text{line-height:.9}
+    .logo-main{font-size:28px;font-weight:950;letter-spacing:-1.5px}
+    .logo-main .re{color:var(--red)}
+    .logo-main .nova{color:#fff}
+    .logo-sub{
+      margin-top:5px;
+      color:var(--gold);
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:3.2px;
+    }
+
+    .search{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:8px;
+      align-items:center;
+      padding:6px;
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:15px;
+      background:rgba(255,255,255,.04);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .veh-btn,.search-btn{
+      height:42px;border:none;border-radius:12px;
+      font-weight:850;cursor:pointer;
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+    .veh-btn{
+      padding:0 15px;
+      color:#fff;
+      background:linear-gradient(135deg,var(--red),var(--red2));
+      box-shadow:0 12px 28px rgba(212,0,0,.22);
+    }
+    .veh-btn:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(212,0,0,.34)}
+    .search input{
+      width:100%;
+      height:42px;
+      border:0;
+      outline:0;
+      background:transparent;
+      color:#fff;
+      padding:0 8px;
+      font-size:14px;
+    }
+    .search input::placeholder{color:#777}
+    .search-btn{
+      padding:0 18px;
+      color:#121212;
+      background:linear-gradient(135deg,var(--gold2),var(--gold));
+      box-shadow:0 12px 28px rgba(215,182,91,.22);
+    }
+    .search-btn:hover{transform:translateY(-1px)}
+
+    .header-actions{
+      display:flex;align-items:center;gap:10px;
+    }
+    .icon-card{
+      height:48px;
+      min-width:48px;
+      padding:0 14px;
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:15px;
+      background:rgba(255,255,255,.045);
+      display:flex;align-items:center;gap:10px;
+      color:#fff;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .icon-card:hover{background:rgba(255,255,255,.08);border-color:rgba(215,182,91,.35)}
+    .cart-ico{font-size:22px;position:relative}
+    .cart-badge{
+      position:absolute;top:-8px;right:-9px;
+      width:18px;height:18px;border-radius:99px;
+      background:var(--red);font-size:10px;font-weight:900;
+      display:grid;place-items:center;border:2px solid #101013;
+    }
+    .cart-meta{line-height:1.1}
+    .cart-meta small{display:block;color:#868686;font-size:11px}
+    .cart-meta strong{display:block;color:var(--gold2);font-size:13px}
+
+    /* MENU */
+    .menu{
+      border-top:1px solid rgba(255,255,255,.05);
+      background:rgba(15,15,17,.84);
+    }
+    .menu-inner{
+      min-height:48px;
+      display:flex;align-items:center;gap:8px;overflow:auto;
+      scrollbar-width:none;
+    }
+    .menu-inner::-webkit-scrollbar{display:none}
+    .menu-cats{
+      flex:0 0 auto;
+      height:38px;
+      padding:0 18px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--red),#8f0000);
+      display:flex;align-items:center;gap:8px;
+      font-weight:900;font-size:12px;letter-spacing:.6px;
+    }
+    .menu-item{
+      flex:0 0 auto;
+      height:38px;
+      padding:0 14px;
+      display:flex;align-items:center;
+      color:#b9b9b9;
+      border-radius:12px;
+      font-size:13px;font-weight:750;
+      transition:.2s ease;
+    }
+    .menu-item:hover,.menu-item.active{background:rgba(255,255,255,.07);color:var(--gold2)}
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height:550px;
+      overflow:hidden;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .hero-media{
+      position:absolute;inset:0;
+    }
+    .hero-media img{
+      width:100%;height:100%;object-fit:cover;
+      filter:brightness(.45) contrast(1.15) saturate(1.05);
+      transform:scale(1.02);
+    }
+    .hero:before{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        radial-gradient(circle at 75% 25%,rgba(212,0,0,.25),transparent 35%),
+        linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.78) 38%,rgba(0,0,0,.25) 70%,rgba(0,0,0,.72) 100%);
+      z-index:1;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;left:0;right:0;bottom:0;height:180px;
+      background:linear-gradient(0deg,#060606 0%,transparent 100%);
+      z-index:2;
+    }
+    .hero-inner{
+      position:relative;z-index:3;
+      min-height:550px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      align-items:center;
+      gap:26px;
+      padding:56px 0;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      width:max-content;
+      padding:8px 13px;
+      border:1px solid rgba(215,182,91,.35);
+      border-radius:999px;
+      background:rgba(215,182,91,.09);
+      color:var(--gold2);
+      font-size:12px;font-weight:900;letter-spacing:1.4px;
+      text-transform:uppercase;
+      margin-bottom:20px;
+    }
+    .hero h1{
+      font-size:clamp(44px,6vw,84px);
+      line-height:.88;
+      letter-spacing:-4px;
+      text-transform:uppercase;
+      font-weight:1000;
+      max-width:760px;
+    }
+    .hero h1 span{
+      display:block;
+      color:var(--gold2);
+      text-shadow:0 0 34px rgba(215,182,91,.18);
+    }
+    .hero p{
+      margin-top:22px;
+      max-width:610px;
+      color:#c7c7c7;
+      line-height:1.75;
+      font-size:16px;
+    }
+    .hero-cta{
+      display:flex;gap:12px;flex-wrap:wrap;
+      margin-top:30px;
+    }
+    .btn{
+      min-height:50px;
+      padding:0 22px;
+      border-radius:15px;
+      border:1px solid transparent;
+      cursor:pointer;
+      font-weight:950;
+      transition:.22s ease;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      font-size:14px;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold2),var(--gold));
+      color:#090909;
+      box-shadow:0 20px 46px rgba(215,182,91,.24);
+    }
+    .btn-red{
+      background:linear-gradient(135deg,var(--red),#890000);
+      color:#fff;
+      box-shadow:0 20px 46px rgba(212,0,0,.25);
+    }
+    .btn-ghost{
+      color:#fff;
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.12);
+    }
+    .btn:hover{transform:translateY(-2px)}
+
+    .hero-panel{
+      align-self:end;
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.11);
+      background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+    }
+    .hero-panel-img{
+      height:260px;position:relative;overflow:hidden;
+    }
+    .hero-panel-img img{
+      width:100%;height:100%;object-fit:cover;
+      filter:brightness(.86) contrast(1.08);
+      transition:.35s ease;
+    }
+    .hero-panel:hover .hero-panel-img img{transform:scale(1.05)}
+    .hero-panel-badge{
+      position:absolute;top:16px;left:16px;
+      padding:7px 11px;border-radius:999px;
+      background:rgba(0,0,0,.74);
+      border:1px solid rgba(255,255,255,.12);
+      font-size:11px;font-weight:950;color:var(--gold2);
+      backdrop-filter:blur(10px);
+    }
+    .hero-panel-body{
+      padding:18px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:12px;align-items:center;
+    }
+    .hero-panel-body h3{font-size:17px}
+    .hero-panel-body p{margin-top:5px;color:#8f8f8f;font-size:12px;line-height:1.45}
+    .price-big{font-size:22px;font-weight:1000;color:var(--gold2);white-space:nowrap}
+
+    /* TRUST STRIP */
+    .trust{
+      position:relative;z-index:4;
+      margin-top:-34px;
+    }
+    .trust-grid{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(15,15,18,.88);
+      backdrop-filter:blur(16px);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .trust-item{
+      min-height:94px;
+      padding:18px 14px;
+      border-right:1px solid rgba(255,255,255,.07);
+      display:flex;gap:12px;align-items:center;
+    }
+    .trust-item:last-child{border-right:0}
+    .trust-icon{
+      width:38px;height:38px;border-radius:13px;
+      display:grid;place-items:center;
+      background:rgba(212,0,0,.14);
+      border:1px solid rgba(212,0,0,.28);
+      font-size:18px;
+      flex:0 0 auto;
+    }
+    .trust-item strong{display:block;font-size:12px;color:#fff;text-transform:uppercase;letter-spacing:.5px}
+    .trust-item span{display:block;font-size:11px;color:#888;margin-top:3px;line-height:1.35}
+
+    /* SECTIONS */
+    .section{padding:66px 0 0}
+    .section-head{
+      display:flex;align-items:end;justify-content:space-between;gap:18px;
+      margin-bottom:22px;
+    }
+    .kicker{
+      color:var(--red);
+      font-size:12px;font-weight:950;letter-spacing:1.6px;text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    .section-title{
+      font-size:clamp(25px,3vw,40px);
+      line-height:1;
+      font-weight:1000;
+      letter-spacing:-1.6px;
+      text-transform:uppercase;
+    }
+    .section-title span{color:var(--gold2)}
+    .section-desc{
+      max-width:520px;color:#8f8f8f;font-size:14px;line-height:1.6;margin-top:10px;
+    }
+    .head-actions{display:flex;gap:8px;align-items:center}
+    .small-btn{
+      height:38px;padding:0 13px;border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.045);
+      color:#d0d0d0;font-weight:850;cursor:pointer;
+    }
+    .small-btn.gold{border-color:rgba(215,182,91,.35);color:var(--gold2)}
+
+    /* PRODUCTS */
+    .products{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .product{
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025)),
+        var(--card);
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      transition:.22s ease;
+      box-shadow:0 18px 45px rgba(0,0,0,.22);
+    }
+    .product:hover{
+      transform:translateY(-5px);
+      border-color:rgba(212,0,0,.45);
+      box-shadow:0 26px 70px rgba(0,0,0,.36),0 0 0 1px rgba(212,0,0,.12);
+    }
+    .product-img{
+      height:210px;
+      position:relative;
+      overflow:hidden;
+      background:#0c0c0c;
+    }
+    .product-img img{
+      width:100%;height:100%;object-fit:cover;
+      filter:brightness(.88) contrast(1.1) saturate(1.02);
+      transition:.35s ease;
+    }
+    .product:hover .product-img img{transform:scale(1.06)}
+    .product-img:after{
+      content:"";
+      position:absolute;left:0;right:0;bottom:0;height:90px;
+      background:linear-gradient(0deg,rgba(0,0,0,.82),transparent);
+    }
+    .badge{
+      position:absolute;z-index:2;top:13px;left:13px;
+      padding:6px 10px;border-radius:999px;
+      font-size:10px;font-weight:950;letter-spacing:.9px;
+      text-transform:uppercase;
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(10px);
+    }
+    .badge.used{background:rgba(212,0,0,.84);color:#fff}
+    .badge.new{background:rgba(215,182,91,.9);color:#111}
+    .stock{
+      position:absolute;z-index:2;right:13px;bottom:13px;
+      display:flex;align-items:center;gap:6px;
+      padding:6px 9px;border-radius:999px;
+      background:rgba(0,0,0,.68);
+      backdrop-filter:blur(10px);
+      color:#eaeaea;font-size:11px;font-weight:850;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .stock i{
+      width:8px;height:8px;border-radius:999px;background:var(--green);
+      box-shadow:0 0 12px var(--green);
+      display:block;
+    }
+    .product-body{padding:15px}
+    .sku{font-size:11px;color:#6e6e6e;font-weight:750;letter-spacing:.4px;margin-bottom:8px}
+    .product h3{
+      font-size:15px;line-height:1.35;font-weight:850;color:#f2f2f2;
+      min-height:62px;
+    }
+    .meta{
+      display:flex;gap:7px;flex-wrap:wrap;
+      margin:12px 0;
+    }
+    .pill{
+      padding:5px 8px;border-radius:999px;
+      background:rgba(255,255,255,.055);
+      color:#a7a7a7;
+      font-size:11px;font-weight:750;
+      border:1px solid rgba(255,255,255,.07);
+    }
+    .product-foot{
+      padding-top:13px;
+      border-top:1px solid rgba(255,255,255,.07);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .price{font-size:20px;font-weight:1000;color:var(--gold2);letter-spacing:-.5px}
+    .mini-add{
+      width:42px;height:42px;border-radius:13px;
+      border:0;cursor:pointer;
+      background:linear-gradient(135deg,var(--red),#8d0000);
+      color:#fff;font-size:20px;font-weight:900;
+      box-shadow:0 14px 30px rgba(212,0,0,.22);
+    }
+
+    /* PROMO */
+    .promo-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:16px;
+      margin-top:20px;
+    }
+    .promo{
+      min-height:230px;
+      border-radius:22px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid rgba(255,255,255,.1);
+      box-shadow:var(--shadow);
+    }
+    .promo img{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      filter:brightness(.52) contrast(1.1) saturate(1.05);
+      transition:.35s ease;
+    }
+    .promo:hover img{transform:scale(1.05)}
+    .promo:after{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.42),rgba(0,0,0,.08));
+    }
+    .promo-content{
+      position:relative;z-index:2;padding:28px;
+      height:100%;display:flex;flex-direction:column;justify-content:center;
+      max-width:500px;
+    }
+    .promo-tag{
+      color:var(--gold2);font-size:12px;font-weight:950;letter-spacing:1.4px;text-transform:uppercase;
+      margin-bottom:10px;
+    }
+    .promo h3{
+      font-size:34px;line-height:.95;text-transform:uppercase;font-weight:1000;letter-spacing:-1.5px;
+    }
+    .promo p{color:#bdbdbd;line-height:1.6;font-size:14px;margin:12px 0 18px}
+    .promo.small .promo-content{padding:24px}
+    .promo.small h3{font-size:28px}
+
+    /* CATEGORIES */
+    .categories{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:13px;
+    }
+    .category{
+      min-height:160px;
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid rgba(255,255,255,.09);
+      background:#111;
+      transition:.22s ease;
+      cursor:pointer;
+    }
+    .category:hover{transform:translateY(-4px);border-color:rgba(215,182,91,.42)}
+    .category img{
+      width:100%;height:100%;object-fit:cover;
+      filter:brightness(.45) contrast(1.08);
+      transition:.35s ease;
+    }
+    .category:hover img{transform:scale(1.07);filter:brightness(.55) contrast(1.1)}
+    .category-content{
+      position:absolute;inset:0;
+      display:flex;flex-direction:column;justify-content:end;
+      padding:15px;
+      background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 72%);
+    }
+    .category-icon{
+      width:36px;height:36px;border-radius:12px;
+      display:grid;place-items:center;
+      background:rgba(212,0,0,.78);
+      margin-bottom:10px;
+      font-size:17px;
+      box-shadow:0 10px 24px rgba(212,0,0,.22);
+    }
+    .category strong{font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+    .category span{font-size:11px;color:#999;margin-top:4px}
+
+    /* CTA */
+    .final-cta{
+      margin:70px auto 0;
+      border-radius:26px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid rgba(255,255,255,.1);
+      background:
+        radial-gradient(circle at 25% 20%,rgba(212,0,0,.27),transparent 34%),
+        linear-gradient(135deg,#151515,#080808);
+      box-shadow:var(--shadow);
+    }
+    .final-cta:before{
+      content:"";
+      position:absolute;inset:0;
+      background:url('https://images.unsplash.com/photo-1530046614490-89e6f776b83c?auto=format&fit=crop&w=1600&q=80') center/cover;
+      opacity:.18;
+      filter:contrast(1.2);
+    }
+    .final-inner{
+      position:relative;z-index:2;
+      padding:42px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:24px;
+      align-items:center;
+    }
+    .final-inner h2{
+      font-size:clamp(28px,4vw,52px);
+      line-height:.95;
+      font-weight:1000;
+      letter-spacing:-2px;
+      text-transform:uppercase;
+    }
+    .final-inner h2 span{color:var(--gold2)}
+    .final-inner p{margin-top:12px;color:#ababab;line-height:1.65;max-width:660px}
+
+    /* FOOTER */
+    footer{
+      margin-top:68px;
+      background:#070707;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .footer-grid{
+      padding:42px 0;
+      display:grid;
+      grid-template-columns:1.4fr repeat(3,1fr);
+      gap:30px;
+    }
+    .footer-desc{color:#898989;font-size:14px;line-height:1.7;margin-top:14px;max-width:360px}
+    .social{display:flex;gap:8px;margin-top:17px;flex-wrap:wrap}
+    .social a{
+      padding:9px 11px;border-radius:12px;
+      background:rgba(255,255,255,.05);
+      color:#bbb;font-size:12px;font-weight:850;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .footer-col h4{
+      font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold2);margin-bottom:13px;
+    }
+    .footer-col ul{list-style:none;display:grid;gap:8px}
+    .footer-col li{color:#888;font-size:13px}
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.06);
+      padding:16px 0;
+      display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      color:#636363;font-size:12px;
+    }
+
+    .whatsapp{
+      position:fixed;right:20px;bottom:20px;z-index:90;
+      width:58px;height:58px;border-radius:50%;
+      display:grid;place-items:center;
+      background:#25d366;color:#06130a;
+      font-size:28px;
+      box-shadow:0 18px 38px rgba(37,211,102,.32);
+      border:3px solid rgba(255,255,255,.12);
+      cursor:pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:1100px){
+      .header-inner{grid-template-columns:1fr;gap:12px;padding:12px 0}
+      .header-actions{position:absolute;right:18px;top:14px}
+      .search{width:100%}
+      .products{grid-template-columns:repeat(3,1fr)}
+      .categories{grid-template-columns:repeat(3,1fr)}
+      .trust-grid{grid-template-columns:repeat(3,1fr)}
+      .trust-item:nth-child(3){border-right:0}
+    }
+    @media (max-width:860px){
+      .topbar-right{display:none}
+      .hero-inner{grid-template-columns:1fr;min-height:auto}
+      .hero{min-height:auto}
+      .hero-panel{display:none}
+      .products{grid-template-columns:repeat(2,1fr)}
+      .promo-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .final-inner{grid-template-columns:1fr;padding:28px}
+      .trust-grid{grid-template-columns:repeat(2,1fr)}
+      .trust-item{border-right:1px solid rgba(255,255,255,.07)}
+      .trust-item:nth-child(2n){border-right:0}
+    }
+    @media (max-width:620px){
+      .container{width:min(100% - 24px,1240px)}
+      .topbar-left{gap:10px}
+      .logo-main{font-size:23px}
+      .logo-mark{width:42px;height:42px}
+      .search{grid-template-columns:1fr}
+      .veh-btn,.search-btn{width:100%}
+      .header-actions{display:none}
+      .hero h1{letter-spacing:-2.5px}
+      .hero-inner{padding:42px 0 58px}
+      .hero p{font-size:14px}
+      .trust{margin-top:-24px}
+      .trust-grid{grid-template-columns:1fr}
+      .trust-item{border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}
+      .trust-item:last-child{border-bottom:0}
+      .products{grid-template-columns:1fr}
+      .categories{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr}
+      .promo h3{font-size:28px}
+      .section{padding-top:48px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <span>📍 Río Cuarto, Córdoba</span>
+          <span>📞 <strong>0800-555-RENOVA</strong></span>
+          <span>✉️ <a href="#">ventas@renovaautopartes.com.ar</a></span>
+        </div>
+        <div class="topbar-right">
+          <span>Garantía 3 meses</span>
+          <span>Envíos a todo el país</span>
+          <span>Moneda: <strong>ARS</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container header-inner">
+        <a class="logo" href="#">
+          <div class="logo-mark"><span>R</span></div>
+          <div class="logo-text">
+            <div class="logo-main"><span class="re">RE</span><span class="nova">NOVA</span></div>
+            <div class="logo-sub">AUTOPARTES</div>
+          </div>
+        </a>
+
+        <div class="search">
+          <button class="veh-btn">🚗 Mi vehículo ▾</button>
+          <input type="text" placeholder="Buscar motor, caja, óptica, marca, modelo o SKU..." />
+          <button class="search-btn">Buscar</button>
+        </div>
+
+        <div class="header-actions">
+          <div class="icon-card" title="Favoritos">♡</div>
+          <div class="icon-card">
+            <div class="cart-ico">🛒<span class="cart-badge">0</span></div>
+            <div class="cart-meta">
+              <small>Mi carrito</small>
+              <strong>$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <div class="container menu-inner">
+          <a class="menu-cats" href="#">☰ Categorías</a>
+          <a class="menu-item active" href="#">Motores</a>
+          <a class="menu-item" href="#">Cajas</a>
+          <a class="menu-item" href="#">Ópticas</a>
+          <a class="menu-item" href="#">Carrocería</a>
+          <a class="menu-item" href="#">Tren delantero</a>
+          <a class="menu-item" href="#">Frenos</a>
+          <a class="menu-item" href="#">Interior</a>
+          <a class="menu-item" href="#">Climatización</a>
+          <a class="menu-item" href="#">Motocicletas</a>
+          <a class="menu-item" href="#">Desarmes</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85" alt="Motor de auto real en taller mecánico">
+      </div>
+
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow">⚡ Repuestos originales recuperados</div>
+          <h1>Motores, cajas y autopartes <span>con garantía real</span></h1>
+          <p>
+            Catálogo profesional de autopartes recuperadas: piezas originales, revisadas,
+            publicadas con documentación clara y listas para retirar o enviar a cualquier punto del país.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#catalogo">Ver catálogo →</a>
+            <a class="btn btn-red" href="#contacto">Consultar por WhatsApp</a>
+            <a class="btn btn-ghost" href="#categorias">Buscar por categoría</a>
+          </div>
+        </div>
+
+        <article class="hero-panel">
+          <div class="hero-panel-img">
+            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=85" alt="Taller con autopartes reales">
+            <div class="hero-panel-badge">Ingreso destacado</div>
+          </div>
+          <div class="hero-panel-body">
+            <div>
+              <h3>Caja automática Toyota Hilux</h3>
+              <p>Revisada · Lista para instalar · Stock disponible</p>
+            </div>
+            <div class="price-big">$ 3.900.000</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon">✅</div>
+            <div><strong>Aval RUDAC</strong><span>Piezas legales y trazables</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">♻️</div>
+            <div><strong>Recuperados</strong><span>Originales de desarme</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🚚</div>
+            <div><strong>Envíos</strong><span>A todo el país</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🛡️</div>
+            <div><strong>Garantía</strong><span>3 meses en piezas</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">💳</div>
+            <div><strong>Pagos</strong><span>Transferencia y tarjetas</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">📄</div>
+            <div><strong>Documentación</strong><span>Motores con formulario</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section" id="catalogo">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Últimos ingresos</div>
+              <h2 class="section-title">Autopartes <span>destacadas</span></h2>
+              <p class="section-desc">Cards más grandes, imágenes reales, mejor contraste y lectura comercial clara para simular un catálogo serio de autopartes.</p>
+            </div>
+            <div class="head-actions">
+              <button class="small-btn">◀</button>
+              <button class="small-btn">▶</button>
+              <button class="small-btn gold">Ver todos</button>
+            </div>
+          </div>
+
+          <div class="products">
+            <article class="product">
+              <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=82" alt="Motor completo Toyota Hilux">
+                <span class="badge used">Usado</span>
+                <span class="stock"><i></i> Stock</span>
+              </div>
+              <div class="product-body">
+                <div class="sku">SKU: REN-028600017056</div>
+                <h3>Motor completo Toyota Hilux 3.0 16V D 1KD-FTV 2005</h3>
+                <div class="meta">
+                  <span class="pill">Diesel</span>
+                  <span class="pill">Con garantía</span>
+                  <span class="pill">RUDAC</span>
+                </div>
+                <div class="product-foot">
+                  <div class="price">$ 8.000.000</div>
+                  <button class="mini-add">+</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product">
+              <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=700&q=82" alt="Caja de transmisión automática">
+                <span class="badge used">Usado</span>
+                <span class="stock"><i></i> Stock</span>
+              </div>
+              <div class="product-body">
+                <div class="sku">SKU: REN-028600017100</div>
+                <h3>Caja automática Volkswagen Amarok 2.0 TDI 4x4 2017</h3>
+                <div class="meta">
+                  <span class="pill">Automática</span>
+                  <span class="pill">Probada</span>
+                  <span class="pill">Envío</span>
+                </div>
+                <div class="product-foot">
+                  <div class="price">$ 4.600.000</div>
+                  <button class="mini-add">+</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product">
+              <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=82" alt="Óptica delantera de vehículo">
+                <span class="badge new">Ingreso</span>
+                <span class="stock"><i></i> Stock</span>
+              </div>
+              <div class="product-body">
+                <div class="sku">SKU: REN-028600015814</div>
+                <h3>Óptica delantera LED Ford Ranger 2020 lado derecho</h3>
+                <div class="meta">
+                  <span class="pill">LED</span>
+                  <span class="pill">Original</span>
+                  <span class="pill">Excelente</span>
+                </div>
+                <div class="product-foot">
+                  <div class="price">$ 690.000</div>
+                  <button class="mini-add">+</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product">
+              <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=700&q=82" alt="Puerta y carrocería de vehículo">
+                <span class="badge used">Usado</span>
+                <span class="stock"><i></i> Stock</span>
+              </div>
+              <div class="product-body">
+                <div class="sku">SKU: REN-028600017242</div>
+                <h3>Puerta delantera Fiat Cronos 2019 color gris plata</h3>
+                <div class="meta">
+                  <span class="pill">Carrocería</span>
+                  <span class="pill">Sin detalles</span>
+                  <span class="pill">Original</span>
+                </div>
+                <div class="product-foot">
+                  <div class="price">$ 420.000</div>
+                  <button class="mini-add">+</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product">
+              <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1530046614490-89e6f776b83c?auto=format&fit=crop&w=700&q=82" alt="Llantas de auto">
+                <span class="badge used">Usado</span>
+                <span class="stock"><i></i> Stock</span>
+              </div>
+              <div class="product-body">
+                <div class="sku">SKU: REN-028600017134</div>
+                <h3>Juego de llantas Chevrolet Cruze rodado 17 originales</h3>
+                <div class="meta">
+                  <span class="pill">Rodado 17</span>
+                  <span class="pill">Juego x4</span>
+                  <span class="pill">Original</span>
+                </div>
+                <div class="product-foot">
+                  <div class="price">$ 850.000</div>
+                  <button class="mini-add">+</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product">
+              <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=700&q=82" alt="Butacas de vehículo">
+                <span class="badge used">Usado</span>
+                <span class="stock"><i></i> Stock</span>
+              </div>
+              <div class="product-body">
+                <div class="sku">SKU: REN-028600018002</div>
+                <h3>Butacas delanteras Peugeot 208 cuero negro excelente estado</h3>
+                <div class="meta">
+                  <span class="pill">Interior</span>
+                  <span class="pill">Cuero</span>
+                  <span class="pill">Par</span>
+                </div>
+                <div class="product-foot">
+                  <div class="price">$ 590.000</div>
+                  <button class="mini-add">+</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product">
+              <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1599256872237-5dcc0fbe9668?auto=format&fit=crop&w=700&q=82" alt="Motor de motocicleta">
+                <span class="badge new">Nuevo ingreso</span>
+                <span class="stock"><i></i> Stock</span>
+              </div>
+              <div class="product-body">
+                <div class="sku">SKU: REN-028600018310</div>
+                <h3>Motor completo Honda Tornado XR 250 con arranque</h3>
+                <div class="meta">
+                  <span class="pill">Moto</span>
+                  <span class="pill">Completo</span>
+                  <span class="pill">Garantía</span>
+                </div>
+                <div class="product-foot">
+                  <div class="price">$ 1.250.000</div>
+                  <button class="mini-add">+</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product">
+              <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=82" alt="Capot y frente de auto deportivo">
+                <span class="badge used">Usado</span>
+                <span class="stock"><i></i> Stock</span>
+              </div>
+              <div class="product-body">
+                <div class="sku">SKU: REN-028600019455</div>
+                <h3>Capot Volkswagen Vento 2016 negro perlado original</h3>
+                <div class="meta">
+                  <span class="pill">Chapa</span>
+                  <span class="pill">Original</span>
+                  <span class="pill">Listo</span>
+                </div>
+                <div class="product-foot">
+                  <div class="price">$ 380.000</div>
+                  <button class="mini-add">+</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="promo-grid">
+            <article class="promo">
+              <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1300&q=84" alt="Mecánico trabajando en autopartes">
+              <div class="promo-content">
+                <div class="promo-tag">Oferta de la semana</div>
+                <h3>Cajas y transmisiones</h3>
+                <p>Consultá disponibilidad por modelo. Piezas revisadas, embalaje seguro y despacho nacional.</p>
+                <a class="btn btn-red" href="#">Ver transmisiones</a>
+              </div>
+            </article>
+
+            <article class="promo small">
+              <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=1000&q=84" alt="Luces de auto">
+              <div class="promo-content">
+                <div class="promo-tag">Nuevo ingreso</div>
+                <h3>Ópticas LED</h3>
+                <p>Iluminación original para pickups, autos y utilitarios.</p>
+                <a class="btn btn-primary" href="#">Ver ópticas</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="categorias">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Compra más rápido</div>
+              <h2 class="section-title">Buscar por <span>categoría</span></h2>
+              <p class="section-desc">Categorías visuales con fotos reales para que el catálogo parezca más comercial y menos genérico.</p>
+            </div>
+          </div>
+
+          <div class="categories">
+            <article class="category">
+              <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=500&q=78" alt="Motores">
+              <div class="category-content"><div class="category-icon">⚙️</div><strong>Motores</strong><span>Completos y blocks</span></div>
+            </article>
+            <article class="category">
+              <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=500&q=78" alt="Cajas">
+              <div class="category-content"><div class="category-icon">🔩</div><strong>Cajas</strong><span>Manual y automática</span></div>
+            </article>
+            <article class="category">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=500&q=78" alt="Iluminación">
+              <div class="category-content"><div class="category-icon">💡</div><strong>Ópticas</strong><span>Faros y luces</span></div>
+            </article>
+            <article class="category">
+              <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=500&q=78" alt="Carrocería">
+              <div class="category-content"><div class="category-icon">🚘</div><strong>Carrocería</strong><span>Puertas, capot y frente</span></div>
+            </article>
+            <article class="category">
+              <img src="https://images.unsplash.com/photo-1530046614490-89e6f776b83c?auto=format&fit=crop&w=500&q=78" alt="Ruedas y frenos">
+              <div class="category-content"><div class="category-icon">🛞</div><strong>Tren delantero</strong><span>Llantas y suspensión</span></div>
+            </article>
+            <article class="category">
+              <img src="https://images.unsplash.com/photo-1599256872237-5dcc0fbe9668?auto=format&fit=crop&w=500&q=78" alt="Motocicletas">
+              <div class="category-content"><div class="category-icon">🏍️</div><strong>Motos</strong><span>Partes y motores</span></div>
+            </article>
+          </div>
+
+          <div class="final-cta" id="contacto">
+            <div class="final-inner">
+              <div>
+                <h2>¿No encontrás la pieza? <span>La buscamos por vos.</span></h2>
+                <p>Mandanos marca, modelo, año, versión y foto de la pieza. El equipo revisa stock y alternativas compatibles.</p>
+              </div>
+              <a class="btn btn-primary" href="#">Consultar ahora por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <div class="logo">
+            <div class="logo-mark"><span>R</span></div>
+            <div class="logo-text">
+              <div class="logo-main"><span class="re">RE</span><span class="nova">NOVA</span></div>
+              <div class="logo-sub">AUTOPARTES</div>
+            </div>
+          </div>
+          <p class="footer-desc">Desarmadero moderno de autopartes recuperadas. Catálogo digital, atención por WhatsApp y envíos a toda Argentina.</p>
+          <div class="social">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categorías</h4>
+          <ul>
+            <li>Motores completos</li>
+            <li>Cajas de transmisión</li>
+            <li>Ópticas</li>
+            <li>Carrocería</li>
+            <li>Interior</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li>Garantías</li>
+            <li>Envíos</li>
+            <li>Medios de pago</li>
+            <li>Preguntas frecuentes</li>
+            <li>RUDAC</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li>Río Cuarto, Córdoba</li>
+            <li>0800-555-RENOVA</li>
+            <li>ventas@renovaautopartes.com.ar</li>
+            <li>Lun a Vie · 8:00 a 18:00</li>
+            <li>Sáb · 8:00 a 13:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 Renova Autopartes · Todos los derechos reservados</span>
+        <span>Diseño demo HTML · Catálogo visual</span>
+      </div>
+    </footer>
+
+    <a class="whatsapp" href="#" aria-label="WhatsApp">💬</a>
+  </div>
+</body>
+</html>
